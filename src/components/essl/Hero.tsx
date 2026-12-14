@@ -2,6 +2,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { ArrowRight, Cpu, Headset, ShieldCheck } from "lucide-react";
 import { useRef } from "react";
 import hero from "@/assets/essl-hero.jpg";
+import { VaultScene } from "./VaultScene";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -73,7 +74,8 @@ export function Hero() {
   );
 
   return (
-    <section id="home" ref={ref} className="relative isolate min-h-screen overflow-hidden bg-[#050810] pt-32 grain">
+    <div id="home">
+    <section ref={ref} className="relative isolate min-h-screen overflow-hidden bg-[#050810] pt-32 grain">
       <motion.img
         src={hero}
         alt="ESSL security officer outside a modern London commercial building"
@@ -184,7 +186,16 @@ export function Hero() {
         ))}
       </div>
 
+      <a
+        href="#legacy"
+        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-ice/60 transition hover:text-cyan lg:flex"
+      >
+        Scroll to unlock the legacy
+        <span className="h-10 w-px bg-gradient-to-b from-cyan to-transparent" />
+      </a>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050810] to-transparent" />
     </section>
+    <VaultScene />
+    </div>
   );
 }
